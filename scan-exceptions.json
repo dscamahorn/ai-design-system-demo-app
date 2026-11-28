@@ -1,0 +1,11 @@
+{
+  "about": "Push-time scan findings this repo has accepted. Read by the repo-audit skill's scan_before_push.py from the root of main. Each entry needs rule, path, and decision (the DECISIONS.md ID that accepted it); line is optional and pins the entry to one line. An entry without a decision ID is refused and the finding still blocks. Remove an entry when its decision ends.",
+  "exceptions": [
+    {
+      "rule": "GHSA-mrhx-c7xc-m3w5",
+      "path": "package-lock.json",
+      "decision": "D001",
+      "reason": "zod 3 comes in only through the dev tool @figma/code-connect and never handles outside input"
+    }
+  ]
+}
