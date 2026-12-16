@@ -54,6 +54,7 @@ One decision per entry, numbered in the order they were made. `Instead` names th
 - Because: @figma/code-connect 2.2.0 (December 9, 2026) depends on zod 4.6.7, so upgrading it removes zod 3.25.58 and GHSA-mrhx-c7xc-m3w5 with it, which was the "revisit" condition in D001. Doug chose the upgrade over renewing the exception at the December 16, 2026 repo audit. `figma connect parse`, `app:lint`, and the full build pass on 2.2.0. The `osv-scanner.toml` entry (D004) and the `scan-exceptions.json` entry (D001) are removed. The same branch updates cross-spawn, Vite 6.4.6, ws, semver, and typescript-eslint inside their version ranges for the open alerts; glob 13.0.7 and minimatch 10.2.6 (moderate, dev only, under Storybook's docgen plugin) stay until that plugin moves to glob 14.
 - Instead: renewing the exception in `osv-scanner.toml` to a later date, passed over because the fix now exists.
 - Supersedes: D001, D004
+- Confirmed: Doug, "yes" to upgrading Code Connect to 2.2.0 and ending D001 rather than renewing the exception (repo audit decision 3), December 16, 2026
 
 ## Milestone close
 
