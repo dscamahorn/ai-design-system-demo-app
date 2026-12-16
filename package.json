@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
-    "@figma/code-connect": "^1.4.9",
+    "@figma/code-connect": "^2.2.0",
     "@react-types/shared": "^3.23.0",
     "@storybook/addon-docs": "^10.6.4",
     "@storybook/addon-links": "^10.6.4",
