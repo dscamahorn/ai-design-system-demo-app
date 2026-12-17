@@ -2,7 +2,7 @@
 title: "ai-design-system-demo-app: Decisions"
 type: decision-log
 date: 2026-07-13
-updated: 2026-10-29
+updated: 2026-12-16
 source: Written at the pauses in the milestone sequence (the proposal pick, the plan's out-of-scope list, a change of direction mid-session, the close of a merged branch)
 description: Why each decision was made and what was passed over, one entry per decision, plus the outcome, lesson, and client words at the close of every milestone. Read by the timelapse record and by the case study.
 related: [PRD.md, DESIGN.md]
@@ -46,6 +46,15 @@ One decision per entry, numbered in the order they were made. `Instead` names th
 - Because: osv-scanner found GHSA-mrhx-c7xc-m3w5 (CVSS 8.2) in zod 3.25.58, fixed only in zod 4.6.6. zod comes in only through @figma/code-connect, a local development tool that reads this repo's own files, and even its newest release (2.1.0) requires zod 3, so no upgrade fixes it. The exception has an end date, so the finding returns by itself at the November 24 review.
 - Instead: forcing zod 4 under Code Connect with an npm override (likely breaks it), or leaving every push blocked until Figma updates.
 - Supersedes: none
+
+### D005: Code Connect 2.2.0 brings zod 4, so the zod exception ends
+- Date: 2026-12-16
+- Branch: dependency-alerts
+- Area: stack
+- Because: @figma/code-connect 2.2.0 (December 9, 2026) depends on zod 4.6.7, so upgrading it removes zod 3.25.58 and GHSA-mrhx-c7xc-m3w5 with it, which was the "revisit" condition in D001. Doug chose the upgrade over renewing the exception at the December 16, 2026 repo audit. `figma connect parse`, `app:lint`, and the full build pass on 2.2.0. The `osv-scanner.toml` entry (D004) and the `scan-exceptions.json` entry (D001) are removed. The same branch updates cross-spawn, Vite 6.4.6, ws, semver, and typescript-eslint inside their version ranges for the open alerts; glob 13.0.7 and minimatch 10.2.6 (moderate, dev only, under Storybook's docgen plugin) stay until that plugin moves to glob 14.
+- Instead: renewing the exception in `osv-scanner.toml` to a later date, passed over because the fix now exists.
+- Supersedes: D001, D004
+- Confirmed: Doug, "yes" to upgrading Code Connect to 2.2.0 and ending D001 rather than renewing the exception (repo audit decision 3), December 16, 2026
 
 ## Milestone close
 
