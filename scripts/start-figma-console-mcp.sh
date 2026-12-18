@@ -39,6 +39,12 @@ if [ -z "$FIGMA_ACCESS_TOKEN" ]; then
   exit 1
 fi
 
+# Since 2.0 most tools sit in groups ("toolsets") that start switched off.
+# This list switches on the groups this project uses; add one when a task
+# needs it. Every group left off keeps its tool descriptions out of each
+# session's context. The tool-figma skill lists the groups.
+export FIGMA_TOOLSETS="inspect,variables,components,parity,docs,codeconnect"
+
 # Replace this script with the server ("exec"), so Claude Code talks to the
 # server directly and stopping the server needs no extra step.
 # The version is pinned on purpose: "@latest" would fetch whatever is newest
@@ -46,4 +52,4 @@ fi
 # not apply to an npx fetch, so a poisoned release could run with the Figma
 # token. Bump the version at a two-week review (the tool-figma skill card
 # records it). 1.40.9 was published October 2, 2026.
-exec npx -y figma-console-mcp@1.40.9
+exec npx -y figma-console-mcp@2.5.2
